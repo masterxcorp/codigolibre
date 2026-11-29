@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Libre: Tu Libertad Digital | Guía para Todos</title>
+    
+    <!-- Fuente Google Fonts: Inter para legibilidad moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS vía CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons vía CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* Variables de color personalizadas: Azul profundo, Verde esmeralda y Blanco */
+        :root {
+            --deep-blue: #0f2942;
+            --deep-blue-light: #1a3f63;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --emerald-soft: #ecfdf5;
+            --slate-bg: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #ffffff;
+            padding-top: 76px; /* Espacio para el navbar fijo */
+        }
+
+        /* Utilidades de color personalizadas */
+        .bg-deep-blue {
+            background-color: var(--deep-blue) !important;
+        }
+
+        .text-deep-blue {
+            color: var(--deep-blue) !important;
+        }
+
+        .bg-emerald {
+            background-color: var(--emerald) !important;
+        }
+
+        .text-emerald {
+            color: var(--emerald-dark) !important;
+        }
+
+        .bg-emerald-soft {
+            background-color: var(--emerald-soft) !important;
+        }
+
+        .bg-slate-light {
+            background-color: var(--slate-bg) !important;
+        }
+
+        /* Botones personalizados */
+        .btn-emerald {
+            background-color: var(--emerald);
+            border-color: var(--emerald);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-emerald:hover, .btn-emerald:focus {
+            background-color: var(--emerald-dark);
+            border-color: var(--emerald-dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline-deep-blue {
+            border: 2px solid var(--deep-blue);
+            color: var(--deep-blue);
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 0.7rem 1.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-deep-blue:hover {
+            background-color: var(--deep-blue);
+            color: #ffffff;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(15, 41, 66, 0.97) !important;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85) !important;
+            border-radius: 8px;
+            padding: 0.5rem 0.9rem !important;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff !important;
+            background-color: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Sección Hero */
+        .hero-section {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-light) 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            background-color: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analogy-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Tarjetas de las 4 Libertades */
+        .freedom-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .freedom-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(15, 41, 66, 0.12);
+            border-color: var(--emerald);
+        }
+
+        .freedom-number {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background-color: var(--deep-blue);
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .freedom-card:hover .freedom-number {
+            background-color: var(--emerald);
+        }
+
+        .example-box {
+            background-color: var(--slate-bg);
+            border-left: 4px solid var(--emerald);
+            border-radius: 0 12px 12px 0;
+            padding: 0.85rem 1rem;
+            font-size: 0.92rem;
+        }
+
+        /* Tabla comparativa */
+        .comparison-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px -10px rgba(15, 41, 66, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .table-custom th {
+            padding: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .table-custom td {
+            padding: 1.15rem 1.25rem;
+            vertical-align: middle;
+        }
+
+        /* Tarjetas de Ejemplos Cotidianos */
+        .app-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            transition: all 0.25s ease;
+            background-color: #ffffff;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 41, 66, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        .app-icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            background-color: var(--emerald-soft);
+            color: var(--emerald-dark);
+        }
+
+        /* Acordeón FAQ */
+        .accordion-item {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.03);
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--deep-blue);
+            padding: 1.25rem 1.5rem;
+            background-color: #ffffff;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--emerald-dark);
+            background-color: var(--emerald-soft);
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--emerald);
+        }
+
+        /* Ajuste de anclaje por menú fijo */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
+
+    <!-- MENÚ DE NAVEGACIÓN FIJO SUPERIOR -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#inicio">
+                <span class="bg-emerald text-white rounded-3 d-inline-flex align-items-center justify-content-center me-2" style="width: 38px; height: 38px;">
+                    <i class="bi bi-unlock-fill fs-5"></i>
+                </span>
+                <span>Código<span class="text-info">Libre</span></span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#inicio">¿Qué es?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#libertades">Las 4 Libertades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comparativa">Libre vs. Privativo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ejemplos">En tu Día a Día</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">Mitos y Dudas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         SECCIÓN 1: HERO / BIENVENIDA ("¿Qué es el Software Libre?")
+    ====================================================================== -->
+    <section id="inicio" class="hero-section py-5 py-lg-6">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-5">
+                <!-- Columna de texto principal -->
+                <div class="col-lg-6">
+                    <div class="hero-badge mb-3">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Tecnología centrada en las personas</span>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-4 lh-sm">
+                        ¿Qué es el <span style="color: #34d399;">Software Libre</span> y por qué te importa?
+                    </h1>
+                    <p class="lead text-light opacity-90 mb-4">
+                        Hoy en día usamos programas para todo: trabajar, estudiar, comunicarnos y entretenernos. El <strong>Software Libre</strong> garantiza que tú tengas el control sobre los programas que usas, y no que los programas te controlen a ti.
+                    </p>
+                    <p class="text-light opacity-75 mb-4">
+                        En los años 80, el programador <strong>Richard Stallman</strong> inició el movimiento GNU para defender una idea sencilla: el conocimiento y las herramientas digitales deben poder compartirse, estudiarse y mejorarse libremente entre todos.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 pt-2">
+                        <a href="#libertades" class="btn btn-emerald btn-lg">
+                            Conoce las 4 Libertades <i class="bi bi-arrow-down-circle ms-2"></i>
+                        </a>
+                        <a href="#ejemplos" class="btn btn-outline-light btn-lg rounded-3">
+                            Ver programas gratuitos
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna visual: Analogía cotidiana del auto -->
+                <div class="col-lg-6">
+                    <div class="analogy-card p-4 p-md-5">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="bg-emerald text-white rounded-4 p-3 fs-3">
+                                <i class="bi bi-car-front-fill"></i>
+                            </div>
+                            <div>
+                                <h3 class="h4 fw-bold mb-1">La analogía del automóvil</h3>
+                                <span class="text-info small fw-medium">Entendiéndolo sin palabras técnicas</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4 pb-3 border-bottom border-white border-opacity-10">
+                            <h4 class="h6 text-uppercase text-info fw-bold mb-2">
+                                <i class="bi bi-lock-fill me-1"></i> Software Privativo (Capó soldado)
+                            </h4>
+                            <p class="mb-0 text-light opacity-85 small lh-base">
+                                Imagina comprar un auto cuyo capó viene <strong>soldado de fábrica</strong>. No puedes mirar cómo funciona el motor, no puedes llevarlo a tu mecánico de confianza y tampoco puedes prestarle una pieza a un amigo. Solo el fabricante decide qué puedes hacer con él.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="h6 text-uppercase fw-bold mb-2" style="color: #34d399;">
+                                <i class="bi bi-unlock-fill me-1"></i> Software Libre (Tú eres el dueño)
+                            </h4>
+                            <p class="mb-0 text-light opacity-85 small lh-base">
+                                Con el Software Libre tienes las llaves y el capó abierto. Aunque no seas mecánico, <strong>tienes la libertad</strong> de revisar qué hay dentro, pedirle a alguien que lo repare o adapte a tus necesidades, y compartir esas mejoras con tu comunidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2: LAS 4 LIBERTADES ESENCIALES DE RICHARD STALLMAN
+    ====================================================================== -->
+    <section id="libertades" class="py-5 bg-slate-light">
+        <div class="container py-4">
+            <div class="text-center max-w-3xl mx-auto mb-5">
+                <span class="badge bg-emerald-soft text-emerald px-3 py-2 rounded-pill fw-semibold mb-2">
+                    Los 4 Pilares Fundamentales
+                </span>
+                <h2 class="display-6 fw-bold text-deep-blue mb-3">
+                    Las 4 Libertades del Software Libre
+                </h2>
+                <p class="lead text-muted mx-auto" style="max-width: 720px;">
+                    Según Richard Stallman, para que un programa sea considerado realmente libre debe respetar cuatro derechos básicos de los usuarios. Se numeran del <strong>0 al 3</strong> (como suelen contar las computadoras).
+                </p>
+            </div>
+
+            <!-- Grid de 4 Tarjetas -->
+            <div class="row g-4">
+                <!-- Libertad 0 -->
+                <div class="col-md-6">
+                    <div class="freedom-card h-100 p-4 p-lg-5 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="freedom-number">0</div>
+                            <span class="badge bg-light text-deep-blue border px-3 py-2 rounded-pill">
+                                <i class="bi bi-play-circle text-emerald me-1"></i> Libertad de Uso
+                            </span>
+                        </div>
+                        <h3 class="h4 fw-bold text-deep-blue mb-3">
+                            Usar el programa como quieras
+                        </h3>
+                        <p class="text-muted mb-4">
+                            La libertad de ejecutar el programa con <strong>cualquier propósito</strong>, en cualquier lugar y sin pedir permiso a nadie. Nadie puede restringirte si lo usas en casa, en una escuela, en un hospital o en una empresa.
+                        </p>
+                        <div class="example-box mt-auto">
+                            <strong class="text-deep-blue d-block mb-1">
+                                <i class="bi bi-lightbulb-fill text-emerald me-1"></i> En la vida diaria:
+                            </strong>
+                            <span class="text-muted">Es como comprar una receta de cocina: puedes prepararla para tu familia, para una fiesta o en un restaurante, sin tener que pagarle cada vez al autor de la receta.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Libertad 1 -->
+                <div class="col-md-6">
+                    <div class="freedom-card h-100 p-4 p-lg-5 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="freedom-number">1</div>
+                            <span class="badge bg-light text-deep-blue border px-3 py-2 rounded-pill">
+                                <i class="bi bi-search text-emerald me-1"></i> Libertad de Estudio
+                            </span>
+                        </div>
+                        <h3 class="h4 fw-bold text-deep-blue mb-3">
+                            Estudiar cómo funciona y adaptarlo
+                        </h3>
+                        <p class="text-muted mb-4">
+                            La libertad de mirar "los planos" internos del programa (su <strong>código fuente</strong>) para verificar que no espía tus datos y poder modificarlo para que haga exactamente lo que tú necesitas.
+                        </p>
+                        <div class="example-box mt-auto">
+                            <strong class="text-deep-blue d-block mb-1">
+                                <i class="bi bi-lightbulb-fill text-emerald me-1"></i> En la vida diaria:
+                            </strong>
+                            <span class="text-muted">Si compras un pantalón y te queda largo, tienes derecho a ver cómo está cosido y ajustarlo a tu medida, o pedirle a un sastre que lo haga por ti.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Libertad 2 -->
+                <div class="col-md-6">
+                    <div class="freedom-card h-100 p-4 p-lg-5 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="freedom-number">2</div>
+                            <span class="badge bg-light text-deep-blue border px-3 py-2 rounded-pill">
+                                <i class="bi bi-share text-emerald me-1"></i> Libertad de Compartir
+                            </span>
+                        </div>
+                        <h3 class="h4 fw-bold text-deep-blue mb-3">
+                            Redistribuir copias para ayudar a otros
+                        </h3>
+                        <p class="text-muted mb-4">
+                            La libertad de copiar el programa y entregárselo a tus amigos, vecinos, estudiantes o compañeros de trabajo. Compartir cultura y herramientas no te convierte en un "pirata", sino en un buen vecino.
+                        </p>
+                        <div class="example-box mt-auto">
+                            <strong class="text-deep-blue d-block mb-1">
+                                <i class="bi bi-lightbulb-fill text-emerald me-1"></i> En la vida diaria:
+                            </strong>
+                            <span class="text-muted">Si descubres un remedio casero o una técnica útil para cultivar tomates, puedes anotarla y dársela a todos tus vecinos sin infringir ninguna ley.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Libertad 3 -->
+                <div class="col-md-6">
+                    <div class="freedom-card h-100 p-4 p-lg-5 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="freedom-number">3</div>
+                            <span class="badge bg-light text-deep-blue border px-3 py-2 rounded-pill">
+                                <i class="bi bi-people text-emerald me-1"></i> Libertad de Mejorar
+                            </span>
+                        </div>
+                        <h3 class="h4 fw-bold text-deep-blue mb-3">
+                            Mejorar el programa y compartir tus mejoras
+                        </h3>
+                        <p class="text-muted mb-4">
+                            La libertad de publicar tus versiones mejoradas (por ejemplo, traducir un programa a tu idioma o corregir un error) para que <strong>toda la comunidad</strong> se beneficie de tu aporte.
+                        </p>
+                        <div class="example-box mt-auto">
+                            <strong class="text-deep-blue d-block mb-1">
+                                <i class="bi bi-lightbulb-fill text-emerald me-1"></i> En la vida diaria:
+                            </strong>
+                            <span class="text-muted">Si mejoras una receta añadiendo un ingrediente secreto que la hace más saludable, puedes publicar esa nueva receta para que todo el mundo la disfrute.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 3: SOFTWARE LIBRE VS. SOFTWARE PRIVATIVO (COMPARATIVA)
+    ====================================================================== -->
+    <section id="comparativa" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="badge bg-emerald-soft text-emerald px-3 py-2 rounded-pill fw-semibold mb-2">
+                    Dos formas de entender la tecnología
+                </span>
+                <h2 class="display-6 fw-bold text-deep-blue mb-3">
+                    Software Libre vs. Software Privativo
+                </h2>
+                <p class="lead text-muted mx-auto" style="max-width: 720px;">
+                    Conoce las diferencias clave entre los programas que respetan tu autonomía y aquellos que pertenecen exclusivamente a una empresa.
+                </p>
+            </div>
+
+            <!-- Tabla Comparativa Responsiva -->
+            <div class="comparison-wrapper mb-5">
+                <div class="table-responsive">
+                    <table class="table table-hover table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th class="bg-deep-blue text-white" style="width: 24%;">Aspecto</th>
+                                <th class="bg-emerald text-white" style="width: 38%;">
+                                    <i class="bi bi-check-circle-fill me-2"></i>Software Libre
+                                </th>
+                                <th class="bg-light text-deep-blue border-bottom" style="width: 38%;">
+                                    <i class="bi bi-lock-fill text-secondary me-2"></i>Software Privativo (Propietario)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold text-deep-blue">
+                                    <i class="bi bi-sliders text-emerald me-2"></i>Control y Poder
+                                </td>
+                                <td class="bg-emerald-soft bg-opacity-50">
+                                    <strong>Lo tienes tú.</strong> Puedes decidir cuándo actualizar, qué funciones quitar y cómo usarlo.
+                                </td>
+                                <td class="text-muted">
+                                    <strong>Lo tiene la empresa.</strong> Pueden cambiar las reglas, subir precios o descontinuar el programa cuando quieran.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-deep-blue">
+                                    <i class="bi bi-eye-slash text-emerald me-2"></i>Privacidad
+                                </td>
+                                <td class="bg-emerald-soft bg-opacity-50">
+                                    <strong>Transparente.</strong> Miles de expertos revisan su código para asegurar que no recolecte tus datos a escondidas.
+                                </td>
+                                <td class="text-muted">
+                                    <strong>Caja negra.</strong> No sabes qué información envía a servidores externos sobre tus hábitos o archivos.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-deep-blue">
+                                    <i class="bi bi-people-fill text-emerald me-2"></i>Comunidad y Ayuda
+                                </td>
+                                <td class="bg-emerald-soft bg-opacity-50">
+                                    <strong>Colaborativa.</strong> Comunidades globales crean guías, traducciones y soluciones abiertas para todos.
+                                </td>
+                                <td class="text-muted">
+                                    <strong>Dependiente.</strong> Si tienes un problema, dependes únicamente del soporte técnico oficial (muchas veces de pago).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-deep-blue">
+                                    <i class="bi bi-copy text-emerald me-2"></i>Copiar y Compartir
+                                </td>
+                                <td class="bg-emerald-soft bg-opacity-50">
+                                    <strong>100% Legal y recomendado.</strong> Puedes instalarlo en todas tus computadoras y regalar copias.
+                                </td>
+                                <td class="text-muted">
+                                    <strong>Prohibido.</strong> Compartir el instalador con un amigo suele violar la licencia de uso.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Aclaración clave: "Libre" no significa "Gratis" -->
+            <div class="card border-0 rounded-4 bg-deep-blue text-white p-4 p-md-5 shadow">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-2 text-center">
+                        <div class="bg-emerald text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="bi bi-chat-quote-fill fs-1"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <h3 class="h4 fw-bold mb-2 text-info">
+                            ¡Ojo! "Libre" no significa necesariamente "Gratis"
+                        </h3>
+                        <p class="mb-2 opacity-90">
+                            En inglés, la palabra <em>"Free"</em> significa tanto <strong>gratis</strong> como <strong>libre</strong>, lo que genera confusión. Richard Stallman siempre lo explica con una frase famosa:
+                        </p>
+                        <blockquote class="blockquote fs-5 fw-semibold text-white border-start border-4 border-info ps-3 my-3">
+                            "Piensa en 'libre' como en 'libertad de expresión', no como en 'cerveza gratis'."
+                        </blockquote>
+                        <p class="mb-0 small text-light opacity-75">
+                            Aunque la gran mayoría del software libre se descarga sin costo alguno, es totalmente válido vender copias o cobrar por soporte técnico, siempre y cuando se respeten las 4 libertades de quien lo recibe.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 4: EJEMPLOS EN TU DÍA A DÍA
+    ====================================================================== -->
+    <section id="ejemplos" class="py-5 bg-slate-light">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="badge bg-emerald-soft text-emerald px-3 py-2 rounded-pill fw-semibold mb-2">
+                    Pruébalos hoy mismo
+                </span>
+                <h2 class="display-6 fw-bold text-deep-blue mb-3">
+                    Software Libre en tu Día a Día
+                </h2>
+                <p class="lead text-muted mx-auto" style="max-width: 720px;">
+                    Probablemente ya has usado alguno de estos programas sin saberlo. Son herramientas de calidad profesional, gratuitas y disponibles para Windows, Mac, Linux y celulares.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Ejemplo 1: Mozilla Firefox -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="app-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="app-icon-circle">
+                                <i class="bi bi-globe2"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-deep-blue mb-0">Mozilla Firefox</h3>
+                                <span class="badge bg-light text-muted border">Navegador Web</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            Un navegador rápido y seguro que bloquea rastreadores publicitarios por defecto. A diferencia de otros navegadores, no pertenece a una empresa de publicidad y protege tu historial de navegación.
+                        </p>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-emerald"><i class="bi bi-laptop me-1"></i> PC y Celular</span>
+                            <span class="badge bg-emerald-soft text-emerald">Reemplaza a Chrome/Edge</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo 2: LibreOffice -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="app-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="app-icon-circle">
+                                <i class="bi bi-file-earmark-richtext"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-deep-blue mb-0">LibreOffice</h3>
+                                <span class="badge bg-light text-muted border">Ofimática Completa</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            Todo lo que necesitas para escribir documentos, crear hojas de cálculo y hacer presentaciones sin pagar suscripciones anuales. Abre y guarda archivos compatibles con Word, Excel y PowerPoint.
+                        </p>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-emerald"><i class="bi bi-laptop me-1"></i> Windows, Mac, Linux</span>
+                            <span class="badge bg-emerald-soft text-emerald">Reemplaza a MS Office</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo 3: VLC Media Player -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="app-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="app-icon-circle">
+                                <i class="bi bi-play-btn-fill"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-deep-blue mb-0">VLC Media Player</h3>
+                                <span class="badge bg-light text-muted border">Reproductor Multimedia</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            El famoso reproductor capaz de abrir prácticamente cualquier archivo de video o audio existente sin necesidad de instalar paquetes extra, sin anuncios y sin rastrear lo que ves.
+                        </p>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-emerald"><i class="bi bi-phone me-1"></i> Todos los dispositivos</span>
+                            <span class="badge bg-emerald-soft text-emerald">Audio y Video</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo 4: GIMP -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="app-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="app-icon-circle">
+                                <i class="bi bi-palette-fill"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-deep-blue mb-0">GIMP</h3>
+                                <span class="badge bg-light text-muted border">Edición de Imágenes</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            Un potente programa para retocar fotografías, crear diseños gráficos, quitar fondos y hacer montajes creativos. Ideal para estudiantes, emprendedores y diseñadores.
+                        </p>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-emerald"><i class="bi bi-laptop me-1"></i> Windows, Mac, Linux</span>
+                            <span class="badge bg-emerald-soft text-emerald">Reemplaza a Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo 5: GNU/Linux -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="app-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="app-icon-circle">
+                                <i class="bi bi-pc-display"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-deep-blue mb-0">GNU/Linux (Ubuntu, Mint)</h3>
+                                <span class="badge bg-light text-muted border">Sistema Operativo</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            El corazón del Software Libre. Sistemas como <em>Linux Mint</em> o <em>Ubuntu</em> son fáciles de usar, inmunes a la mayoría de virus y capaces de revivir computadoras antiguas que iban lentas.
+                        </p>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-emerald"><i class="bi bi-cpu me-1"></i> Computadoras y Servidores</span>
+                            <span class="badge bg-emerald-soft text-emerald">Reemplaza a Windows</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo 6: Audacity -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="app-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="app-icon-circle">
+                                <i class="bi bi-mic-fill"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-deep-blue mb-0">Audacity</h3>
+                                <span class="badge bg-light text-muted border">Edición de Audio</span>
+                            </div>
+                        </div>
+                        <p class="text-muted small flex-grow-1">
+                            La herramienta favorita de quienes graban podcasts, música o notas de voz. Permite cortar audios, eliminar ruido de fondo y aplicar efectos de manera muy intuitiva.
+                        </p>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-emerald"><i class="bi bi-laptop me-1"></i> Windows, Mac, Linux</span>
+                            <span class="badge bg-emerald-soft text-emerald">Estudio de Sonido</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 5: MITOS Y PREGUNTAS FRECUENTES (FAQ)
+    ====================================================================== -->
+    <section id="faq" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="text-center mb-5">
+                        <span class="badge bg-emerald-soft text-emerald px-3 py-2 rounded-pill fw-semibold mb-2">
+                            Despejando dudas comunes
+                        </span>
+                        <h2 class="display-6 fw-bold text-deep-blue mb-3">
+                            Mitos y Preguntas Frecuentes
+                        </h2>
+                        <p class="lead text-muted">
+                            Aclaramos las ideas equivocadas más habituales sobre el mundo del Software Libre.
+                        </p>
+                    </div>
+
+                    <!-- Acordeón Interactivo Bootstrap 5 -->
+                    <div class="accordion" id="faqAccordion">
+                        
+                        <!-- Pregunta 1 -->
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <i class="bi bi-terminal text-emerald me-3 fs-5"></i>
+                                    ¿Tengo que saber programar para usar Software Libre?
+                                </button>
+                            </h3>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted lh-base">
+                                    <strong>¡Para nada!</strong> Usar Software Libre es igual de fácil que usar cualquier otro programa cotidiano. Tienen botones, menús visuales y ventanas amigables. El hecho de que el código esté abierto es como saber que tu auto tiene garantía de inspección: no necesitas ser mecánico para conducirlo, pero te da tranquilidad saber que cualquier experto puede revisarlo.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <i class="bi bi-shield-lock text-emerald me-3 fs-5"></i>
+                                    Si cualquiera puede ver el código, ¿no es más inseguro o vulnerable a virus?
+                                </button>
+                            </h3>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted lh-base">
+                                    <strong>Ocurre exactamente lo contrario.</strong> En seguridad informática existe una regla: "con suficientes ojos, todos los errores son superficiales". Al ser público el código, miles de investigadores y programadores de todo el mundo detectan y corrigen fallos en cuestión de horas, mientras que en el software cerrado los fallos pueden pasar ocultos durante años. Por eso la mayor parte de Internet funciona sobre servidores con Software Libre.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 3 -->
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <i class="bi bi-balance-scale text-emerald me-3 fs-5"></i>
+                                    ¿Es legal descargar, copiar y compartir estos programas?
+                                </button>
+                            </h3>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted lh-base">
+                                    <strong>Es 100% legal.</strong> No se trata de "piratería" ni de versiones crackeadas. Los creadores del Software Libre utilizan licencias legales especiales (como la licencia <em>GNU GPL</em> creada por Richard Stallman) que te otorgan explícitamente el permiso legal de descargar, instalar en múltiples equipos y compartir el programa con quien quieras.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 4 -->
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <i class="bi bi-code-slash text-emerald me-3 fs-5"></i>
+                                    ¿Es lo mismo "Software Libre" que "Código Abierto" (Open Source)?
+                                </button>
+                            </h3>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted lh-base">
+                                    En la práctica comparten casi los mismos programas y reglas técnicas, pero tienen un <strong>enfoque diferente</strong>. El <em>Código Abierto</em> se centra en los beneficios prácticos (hacer programas más baratos, rápidos y con menos fallos). El <em>Software Libre</em>, impulsado por Richard Stallman, pone el énfasis en la <strong>ética y los derechos humanos</strong>: defender la libertad del usuario y la solidaridad social.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 5 -->
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    <i class="bi bi-heart text-emerald me-3 fs-5"></i>
+                                    Si no cobran por el programa, ¿cómo se mantienen quienes lo crean?
+                                </button>
+                            </h3>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted lh-base">
+                                    Existen muchas formas sostenibles: donaciones de usuarios agradecidos, fundaciones sin fines de lucro (como Mozilla o Wikimedia), universidades que investigan, y empresas que ofrecen servicios profesionales alrededor del programa (como instalación, capacitación, personalización o alojamiento en la nube).
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA (FOOTER) CON CRÉDITOS A LA FILOSOFÍA GNU
+    ====================================================================== -->
+    <footer class="bg-deep-blue text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-white border-opacity-10">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center fw-bold fs-4 mb-3">
+                        <span class="bg-emerald text-white rounded-3 d-inline-flex align-items-center justify-content-center me-2" style="width: 36px; height: 36px;">
+                            <i class="bi bi-unlock-fill fs-5"></i>
+                        </span>
+                        <span>Código<span class="text-info">Libre</span></span>
+                    </div>
+                    <p class="text-light opacity-75 small pe-lg-4">
+                        Un espacio educativo pensado para acercar la filosofía del Software Libre al público general. Porque la tecnología debe servir para empoderar a las personas, no para limitarlas.
+                    </p>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h4 class="h6 fw-bold text-uppercase text-info mb-3">Navegación</h4>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#inicio" class="text-light opacity-75 text-decoration-none">¿Qué es el Software Libre?</a></li>
+                        <li><a href="#libertades" class="text-light opacity-75 text-decoration-none">Las 4 Libertades</a></li>
+                        <li><a href="#comparativa" class="text-light opacity-75 text-decoration-none">Libre vs. Privativo</a></li>
+                        <li><a href="#ejemplos" class="text-light opacity-75 text-decoration-none">Herramientas Cotidianas</a></li>
+                        <li><a href="#faq" class="text-light opacity-75 text-decoration-none">Mitos y Dudas</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <h4 class="h6 fw-bold text-uppercase text-info mb-3">Filosofía GNU y Recursos</h4>
+                    <p class="small text-light opacity-75 mb-2">
+                        Inspirado en el <strong>Proyecto GNU</strong> iniciado por Richard M. Stallman en 1983 y la <strong>Free Software Foundation (FSF)</strong>.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a href="https://www.gnu.org/philosophy/free-sw.es.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info rounded-pill">
+                            Leer definición oficial GNU <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 small text-light opacity-75">
+                <p class="mb-2 mb-sm-0">
+                    <i class="bi bi-cc-circle me-1"></i> Contenido educativo libre para compartir, estudiar y adaptar.
+                </p>
+                <p class="mb-0">
+                    "Software libre, sociedad libre." — Filosofía GNU
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle vía CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+    <!-- Script para cerrar el menú móvil automáticamente al hacer clic en un enlace -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const menuToggle = document.getElementById('navbarContent');
+            
+            navLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (menuToggle.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getInstance(menuToggle);
+                        if (bsCollapse) {
+                            bsCollapse.hide();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
